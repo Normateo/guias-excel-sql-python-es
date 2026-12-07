@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Buscador gratuito de fórmulas Excel (ES/EN), SQL y Python · Normateo Open Source</title>
+<meta name="description" content="Encuentra la solución exacta a errores reales de planillas y consultas de ventas, copia la fórmula o código y pruébalo gratis en tu navegador." />
+<style>
+  :root { --paper:#fff; --surface:#f4f6fc; --ink:#141b30; --muted:#48546c; --brand:#303fa9; --accent-soft:#eef0ff; --line:#d9dfed; --ok:#186347; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--surface); color:var(--ink); line-height:1.55; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 64px; }
+  header { background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:32px; margin-bottom:24px; }
+  .eyebrow { display:inline-block; font:700 12px/1 ui-monospace, monospace; text-transform:uppercase; letter-spacing:.06em; color:var(--brand); background:var(--accent-soft); padding:6px 12px; border-radius:999px; margin-bottom:14px; }
+  h1 { font-size:clamp(1.75rem, 3.6vw, 2.6rem); letter-spacing:-.04em; line-height:1.08; margin-bottom:12px; }
+  .sub { color:var(--muted); max-width:66ch; margin-bottom:20px; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:10px; font-weight:700; text-decoration:none; font-size:.94rem; }
+  .btn-primary { background:var(--brand); color:#fff; }
+  .btn-outline { background:var(--paper); color:var(--ink); border:1px solid var(--line); }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  .toolbar input, .toolbar select { padding:11px 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font:inherit; min-width:220px; }
+  .toolbar input { flex:1; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+  .card h2 { font-size:1.08rem; letter-spacing:-.02em; line-height:1.25; }
+  .card p { font-size:.9rem; color:var(--muted); }
+  .tag { display:inline-block; font:700 11px/1 ui-monospace, monospace; text-transform:uppercase; background:var(--accent-soft); color:var(--brand); padding:4px 9px; border-radius:6px; margin-bottom:6px; }
+  .code { font:600 12.5px/1.45 ui-monospace, monospace; background:#141b30; color:#eef2ff; padding:10px 12px; border-radius:10px; overflow-x:auto; white-space:pre-wrap; word-break:break-word; }
+  .card-links { display:flex; flex-wrap:wrap; gap:12px; padding-top:10px; border-top:1px solid var(--line); font-size:.88rem; font-weight:700; }
+  .card-links a { color:var(--brand); text-decoration:none; }
+  .card-links a:hover { text-decoration:underline; }
+  footer { margin-top:42px; text-align:center; color:var(--muted); font-size:.86rem; }
+  footer a { color:var(--brand); font-weight:700; text-decoration:none; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Open Source · 92 soluciones técnicas</span>
+      <h1>Buscador gratuito de fórmulas Excel (ES/EN), SQL y Python</h1>
+      <p class="sub">Encuentra la solución exacta a errores reales de planillas y consultas de ventas, copia la fórmula o código y pruébalo gratis en tu navegador.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://normateo.com/recursos/excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Abrir simulador Excel en vivo →</a>
+        <a class="btn btn-outline" href="https://normateo.com/recursos/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=github-pages">Ver los 19 laboratorios gratis</a>
+      </div>
+    </header>
+    
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Buscar fórmula o error (BUSCARX, #N/A, JOIN, NULL, CSV, margen…)" aria-label="Buscar guías" />
+      </div>
+      <div class="grid"><article class="card" data-q="excel · fórmulas buscarx básico para traer precios desde una lista de productos reemplaza buscarv sin depender de que la clave esté en la primera columna y sin mostrar errores #n/d. =buscarx(a2; lista!$a$2:$a$500; lista!$c$2:$c$500; &quot;sku sin alta&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>BUSCARX básico para traer precios desde una lista de productos</h2>
+          <p>Reemplaza BUSCARV sin depender de que la clave esté en la primera columna y sin mostrar errores #N/D.</p>
+        </div>
+        <div>
+          <pre class="code">=BUSCARX(A2; Lista!$A$2:$A$500; Lista!$C$2:$C$500; &quot;SKU sin alta&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/buscarx-basico/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas buscarx con dos criterios (producto + sucursal o mes) trae un precio o meta cuando una sola columna se repite y necesitas combinar dos claves. =buscarx(a2&amp;&quot;|&quot;&amp;b2; datos!$a$2:$a$500&amp;&quot;|&quot;&amp;datos!$b$2:$b$500; datos!$c$2:$c$500; 0)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>BUSCARX con dos criterios (Producto + Sucursal o Mes)</h2>
+          <p>Trae un precio o meta cuando una sola columna se repite y necesitas combinar dos claves.</p>
+        </div>
+        <div>
+          <pre class="code">=BUSCARX(A2&amp;&quot;|&quot;&amp;B2; Datos!$A$2:$A$500&amp;&quot;|&quot;&amp;Datos!$B$2:$B$500; Datos!$C$2:$C$500; 0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/buscarx-dos-criterios/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas buscarx sin errores #n/d y control de códigos sin alta audita automáticamente una exportación mensual antes de sumar facturación. =si(buscarx(b2; catalogo!$a$2:$a$200; catalogo!$b$2:$b$200; &quot;revisar&quot;)=&quot;revisar&quot;; &quot;falta alta&quot;; &quot;ok&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>BUSCARX sin errores #N/D y control de códigos sin alta</h2>
+          <p>Audita automáticamente una exportación mensual antes de sumar facturación.</p>
+        </div>
+        <div>
+          <pre class="code">=SI(BUSCARX(B2; Catalogo!$A$2:$A$200; Catalogo!$B$2:$B$200; &quot;REVISAR&quot;)=&quot;REVISAR&quot;; &quot;Falta alta&quot;; &quot;OK&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/buscarx-si-no-encuentra/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas sumar.si.conjunto por rango de fechas (ventas de un mes exacto) suma únicamente ventas pagadas dentro del mes calendario sin crear columnas auxiliares manuales. =sumar.si.conjunto(ventas!$d$2:$d$900; ventas!$a$2:$a$900; &quot;&gt;=&quot;&amp;fecha(2026;11;1); ventas!$a$2:$a$900; &quot;&lt;&quot;&amp;fecha(2026;12;1); ventas!$e$2:$e$900; &quot;pagado&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>SUMAR.SI.CONJUNTO por rango de fechas (ventas de un mes exacto)</h2>
+          <p>Suma únicamente ventas pagadas dentro del mes calendario sin crear columnas auxiliares manuales.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMAR.SI.CONJUNTO(Ventas!$D$2:$D$900; Ventas!$A$2:$A$900; &quot;&gt;=&quot;&amp;FECHA(2026;11;1); Ventas!$A$2:$A$900; &quot;&lt;&quot;&amp;FECHA(2026;12;1); Ventas!$E$2:$E$900; &quot;pagado&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/sumar-si-conjunto-fecha/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas sumar.si.conjunto por sucursal y canal de venta construye una matriz comercial limpia (filas = sucursales, columnas = canales) arrastrando una sola fórmula. =sumar.si.conjunto($e$2:$e$500; $b$2:$b$500; $h2; $c$2:$c$500; i$1; $f$2:$f$500; &quot;pagado&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>SUMAR.SI.CONJUNTO por sucursal y canal de venta</h2>
+          <p>Construye una matriz comercial limpia (filas = sucursales, columnas = canales) arrastrando una sola fórmula.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMAR.SI.CONJUNTO($E$2:$E$500; $B$2:$B$500; $H2; $C$2:$C$500; I$1; $F$2:$F$500; &quot;pagado&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/sumar-si-conjunto-sucursal/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas detectar pedidos o facturas duplicadas con contar.si evita facturar o sumar dos veces el mismo comprobante al consolidar exportaciones. =si(contar.si($a$2:$a$500; a2)&gt;1; &quot;duplicado&quot;; &quot;único&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Detectar pedidos o facturas duplicadas con CONTAR.SI</h2>
+          <p>Evita facturar o sumar dos veces el mismo comprobante al consolidar exportaciones.</p>
+        </div>
+        <div>
+          <pre class="code">=SI(CONTAR.SI($A$2:$A$500; A2)&gt;1; &quot;DUPLICADO&quot;; &quot;Único&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/contar-si-conjunto-duplicados/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas si.error para dividir porcentajes sin romper el tablero con #¡div/0! mantiene limpios los indicadores de margen y conversión en meses sin ventas o con denominador cero. =si.error(b2/a2; 0)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>SI.ERROR para dividir porcentajes sin romper el tablero con #¡DIV/0!</h2>
+          <p>Mantiene limpios los indicadores de margen y conversión en meses sin ventas o con denominador cero.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(B2/A2; 0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/si-error-limpio/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas indice + coincidir para excel antiguo (alternativa universal a buscarx) escribe el código a buscar en a2. coincidir encuentra su posición en la columna a de la hoja catalogo e indice devuelve el costo de la columna c en esa posición. =indice(catalogo!$c$2:$c$500; coincidir(a2; catalogo!$a$2:$a$500; 0))">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>INDICE + COINCIDIR para Excel antiguo (alternativa universal a BUSCARX)</h2>
+          <p>Escribe el código a buscar en A2. COINCIDIR encuentra su posición en la columna A de la hoja Catalogo e INDICE devuelve el costo de la columna C en esa posición.</p>
+        </div>
+        <div>
+          <pre class="code">=INDICE(Catalogo!$C$2:$C$500; COINCIDIR(A2; Catalogo!$A$2:$A$500; 0))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/indice-coincidir/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas filtrar dinámico para extraer solo clientes con saldo vencido genera una lista viva que se actualiza sola al cambiar el estado de cobro sin tocar filtros manuales. =filtrar(a2:d500; (c2:c500=&quot;pendiente&quot;)*(d2:d500&lt;hoy()); &quot;sin vencidos&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>FILTRAR dinámico para extraer solo clientes con saldo vencido</h2>
+          <p>Genera una lista viva que se actualiza sola al cambiar el estado de cobro sin tocar filtros manuales.</p>
+        </div>
+        <div>
+          <pre class="code">=FILTRAR(A2:D500; (C2:C500=&quot;Pendiente&quot;)*(D2:D500&lt;HOY()); &quot;Sin vencidos&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/filtrar-dinamico/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas unicos para obtener la lista limpia de clientes o sku distintos crea catálogos maestros y encabezados de tablero sin copiar y pegar manualmente. =ordenar(unicos(filtrar(b2:b500; b2:b500&lt;&gt;&quot;&quot;)))">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>UNICOS para obtener la lista limpia de clientes o SKU distintos</h2>
+          <p>Crea catálogos maestros y encabezados de tablero sin copiar y pegar manualmente.</p>
+        </div>
+        <div>
+          <pre class="code">=ORDENAR(UNICOS(FILTRAR(B2:B500; B2:B500&lt;&gt;&quot;&quot;)))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/unicos-lista-clientes/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas conciliar facturas emitidas contra transferencias acreditadas muestra el saldo exacto pendiente de cobro por factura incluso si el cliente pagó en dos transferencias parciales. =b2-sumar.si(banco!$a$2:$a$500; a2; banco!$c$2:$c$500)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Conciliar facturas emitidas contra transferencias acreditadas</h2>
+          <p>Muestra el saldo exacto pendiente de cobro por factura incluso si el cliente pagó en dos transferencias parciales.</p>
+        </div>
+        <div>
+          <pre class="code">=B2-SUMAR.SI(Banco!$A$2:$A$500; A2; Banco!$C$2:$C$500)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/conciliar-cobranzas-ars/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas despejar precio mínimo desde margen neto objetivo sobre venta define las celdas con los nombres de la fórmula del idioma elegido. resta comisión, impuestos y margen objetivo al 100 % y redondea el precio al siguiente múltiplo de $100. la suma de los tres porcentajes debe ser menor al 100 %. =redondear.mas((costo+envio+cargofijo)/(1-comisionpct-impuestospct-margenobjpct); -2)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Despejar precio mínimo desde margen neto objetivo sobre venta</h2>
+          <p>Define las celdas con los nombres de la fórmula del idioma elegido. Resta comisión, impuestos y margen objetivo al 100 % y redondea el precio al siguiente múltiplo de $100. La suma de los tres porcentajes debe ser menor al 100 %.</p>
+        </div>
+        <div>
+          <pre class="code">=REDONDEAR.MAS((Costo+Envio+CargoFijo)/(1-ComisionPct-ImpuestosPct-MargenObjPct); -2)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/margen-bruto-y-neto/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas comisión escalonada de vendedores por tramos de facturación (si.conjunto) liquida comisiones comerciales sin anidar cuatro si() ilegibles. =b2*si.conjunto(b2&gt;=5000000; 0,06; b2&gt;=2500000; 0,045; verdadero; 0,03)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Comisión escalonada de vendedores por tramos de facturación (SI.CONJUNTO)</h2>
+          <p>Liquida comisiones comerciales sin anidar cuatro SI() ilegibles.</p>
+        </div>
+        <div>
+          <pre class="code">=B2*SI.CONJUNTO(B2&gt;=5000000; 0,06; B2&gt;=2500000; 0,045; VERDADERO; 0,03)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/comision-vendedores-tramos/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas alerta automática de reposición de stock y unidades a comprar compara stock actual contra punto mínimo y calcula cuántas unidades pedir para volver al stock objetivo. =si(c2&lt;=d2; &quot;reponer &quot;&amp;(e2-c2)&amp;&quot; u.&quot;; &quot;ok&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Alerta automática de reposición de stock y unidades a comprar</h2>
+          <p>Compara stock actual contra punto mínimo y calcula cuántas unidades pedir para volver al stock objetivo.</p>
+        </div>
+        <div>
+          <pre class="code">=SI(C2&lt;=D2; &quot;REPONER &quot;&amp;(E2-C2)&amp;&quot; u.&quot;; &quot;OK&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/stock-minimo-alerta/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas aging de cobranzas: clasificar deuda en 0-30, 31-60 y +60 días prioriza la gestión semanal de cobranzas concentrándote en facturas vencidas más antiguas. =si(e2=&quot;pagado&quot;; &quot;al día&quot;; si.conjunto(hoy()-d2&lt;=0; &quot;por vencer&quot;; hoy()-d2&lt;=30; &quot;1-30 días&quot;; hoy()-d2&lt;=60; &quot;31-60 días&quot;; verdadero; &quot;+60 días&quot;))">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Aging de cobranzas: clasificar deuda en 0-30, 31-60 y +60 días</h2>
+          <p>Prioriza la gestión semanal de cobranzas concentrándote en facturas vencidas más antiguas.</p>
+        </div>
+        <div>
+          <pre class="code">=SI(E2=&quot;Pagado&quot;; &quot;Al día&quot;; SI.CONJUNTO(HOY()-D2&lt;=0; &quot;Por vencer&quot;; HOY()-D2&lt;=30; &quot;1-30 días&quot;; HOY()-D2&lt;=60; &quot;31-60 días&quot;; VERDADERO; &quot;+60 días&quot;))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/antiguedad-saldos-vencidos/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas variación porcentual mes contra mes (ventas reales vs inflación) mide el crecimiento mensual en moneda local y permite contrastarlo con el ipc del mes para ver crecimiento real. =si.error((b3-b2)/b2; 0)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Variación porcentual mes contra mes (ventas reales vs inflación)</h2>
+          <p>Mide el crecimiento mensual en moneda local y permite contrastarlo con el IPC del mes para ver crecimiento real.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR((B3-B2)/B2; 0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/variacion-mensual-inflacion/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas ticket promedio por canal excluyendo pedidos cancelados compara cuánto gasta cada comprador en mercado libre frente a tu tienda propia. =si.error(sumar.si.conjunto($d$2:$d$500;$b$2:$b$500;g2;$e$2:$e$500;&quot;pagado&quot;)/contar.si.conjunto($b$2:$b$500;g2;$e$2:$e$500;&quot;pagado&quot;); 0)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Ticket promedio por canal excluyendo pedidos cancelados</h2>
+          <p>Compara cuánto gasta cada comprador en Mercado Libre frente a tu tienda propia.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(SUMAR.SI.CONJUNTO($D$2:$D$500;$B$2:$B$500;G2;$E$2:$E$500;&quot;pagado&quot;)/CONTAR.SI.CONJUNTO($B$2:$B$500;G2;$E$2:$E$500;&quot;pagado&quot;); 0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/ticket-promedio-por-canal/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas limpiar guiones y validar largo de 11 dígitos en un cuit hispanohablante normaliza cuits cargados con o sin guiones antes de cruzar facturas contra facturación electrónica. =let(cuit;sustituir(espacios(a2);&quot;-&quot;;&quot;&quot;);si(si.error(y(largo(cuit)=11;texto(valor(cuit);&quot;00000000000&quot;)=cuit);falso);cuit;&quot;cuit inválido&quot;))">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Limpiar guiones y validar largo de 11 dígitos en un CUIT hispanohablante</h2>
+          <p>Normaliza CUITs cargados con o sin guiones antes de cruzar facturas contra facturación electrónica.</p>
+        </div>
+        <div>
+          <pre class="code">=LET(cuit;SUSTITUIR(ESPACIOS(A2);&quot;-&quot;;&quot;&quot;);SI(SI.ERROR(Y(LARGO(cuit)=11;TEXTO(VALOR(cuit);&quot;00000000000&quot;)=cuit);FALSO);cuit;&quot;CUIT inválido&quot;))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/extraer-cuit-texto/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas extraer el primer nombre de una columna de contactos extrae el primer nombre limpio para personalizar correos sin fallar si falta el apellido. =izquierda(espacios(a2); hallar(&quot; &quot;; espacios(a2)&amp;&quot; &quot;)-1)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Extraer el primer nombre de una columna de contactos</h2>
+          <p>Extrae el primer nombre limpio para personalizar correos sin fallar si falta el apellido.</p>
+        </div>
+        <div>
+          <pre class="code">=IZQUIERDA(ESPACIOS(A2); HALLAR(&quot; &quot;; ESPACIOS(A2)&amp;&quot; &quot;)-1)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/separar-nombre-apellido/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas calcular fecha de entrega sumando solo días hábiles (dia.lab) estima plazos reales de despacho o acreditación descontando sábados, domingos y feriados hispanohablante. =dia.lab(a2; b2; feriados!$a$2:$a$20)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Calcular fecha de entrega sumando solo días hábiles (DIA.LAB)</h2>
+          <p>Estima plazos reales de despacho o acreditación descontando sábados, domingos y feriados hispanohablante.</p>
+        </div>
+        <div>
+          <pre class="code">=DIA.LAB(A2; B2; Feriados!$A$2:$A$20)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/fechas-dias-habiles/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas agrupar fechas por mes en formato uniforme aaaa-mm con texto permite ordenar meses cronológicamente (2026-09, 2026-10, 2026-11) en tablas dinámicas y sumar.si. =texto(a2; &quot;aaaa-mm&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Agrupar fechas por mes en formato uniforme AAAA-MM con TEXTO</h2>
+          <p>Permite ordenar meses cronológicamente (2026-09, 2026-10, 2026-11) en tablas dinámicas y SUMAR.SI.</p>
+        </div>
+        <div>
+          <pre class="code">=TEXTO(A2; &quot;aaaa-mm&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/resumen-mensual-texto/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas top 5 productos por facturación con ordenar y tomar arma el ranking ejecutivo de los 5 sku que generan más facturación sin ordenar la tabla fuente a mano. =tomar(ordenar(a2:c50; 3; -1); 5)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Top 5 productos por facturación con ORDENAR y TOMAR</h2>
+          <p>Arma el ranking ejecutivo de los 5 SKU que generan más facturación sin ordenar la tabla fuente a mano.</p>
+        </div>
+        <div>
+          <pre class="code">=TOMAR(ORDENAR(A2:C50; 3; -1); 5)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/top-5-productos-ordenar/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas comparar lista nueva del proveedor contra lista anterior (% aumento) detecta al instante qué artículos subieron más de 10 % para actualizar tus publicaciones hoy mismo. =si.error((b2-buscarx(a2; anterior!$a$2:$a$500; anterior!$b$2:$b$500))/buscarx(a2; anterior!$a$2:$a$500; anterior!$b$2:$b$500); &quot;nuevo sku&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Comparar lista nueva del proveedor contra lista anterior (% aumento)</h2>
+          <p>Detecta al instante qué artículos subieron más de 10 % para actualizar tus publicaciones hoy mismo.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR((B2-BUSCARX(A2; Anterior!$A$2:$A$500; Anterior!$B$2:$B$500))/BUSCARX(A2; Anterior!$A$2:$A$500; Anterior!$B$2:$B$500); &quot;Nuevo SKU&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/cruzar-dos-listas-precios/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas contar cuántos pedidos traen sku sin alta antes de cerrar el mes actúa como semáforo de calidad: si el contador es &gt; 0, el cierre mensual aún no puede publicarse. =contar.si(c2:c500; &quot;sku sin alta&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Contar cuántos pedidos traen SKU sin alta antes de cerrar el mes</h2>
+          <p>Actúa como semáforo de calidad: si el contador es &gt; 0, el cierre mensual aún no puede publicarse.</p>
+        </div>
+        <div>
+          <pre class="code">=CONTAR.SI(C2:C500; &quot;SKU sin alta&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/validacion-sku-sin-alta/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas discriminar neto gravado e iva 21 % desde un precio final con iva incluido separa base imponible neta e iva correctamente (dividiendo por 1,21, nunca restando 21 % directo). =redondear(a2/1,21; 2)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Discriminar neto gravado e IVA 21 % desde un precio final con IVA incluido</h2>
+          <p>Separa base imponible neta e IVA correctamente (dividiendo por 1,21, nunca restando 21 % directo).</p>
+        </div>
+        <div>
+          <pre class="code">=REDONDEAR(A2/1,21; 2)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/calcular-iva-discriminado/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas saldo acumulado semanal de flujo de caja en moneda local carga $50.000 en d1 como saldo inicial. en d2 suma los cobros de b2, resta los pagos de c2 y copia la fórmula hacia abajo durante cuatro semanas. =d1+b2-c2">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Saldo acumulado semanal de flujo de caja en moneda local</h2>
+          <p>Carga $50.000 en D1 como saldo inicial. En D2 suma los cobros de B2, resta los pagos de C2 y copia la fórmula hacia abajo durante cuatro semanas.</p>
+        </div>
+        <div>
+          <pre class="code">=D1+B2-C2</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/proyeccion-caja-4-semanas/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas punto de equilibrio en unidades a vender por mes (redondear.mas) indica cuántas ventas mínimas necesitas cada mes para cubrir alquiler, sueldos y servicios. =redondear.mas(costosfijos/(preciounitario-costovariableunitario); 0)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Punto de equilibrio en unidades a vender por mes (REDONDEAR.MAS)</h2>
+          <p>Indica cuántas ventas mínimas necesitas cada mes para cubrir alquiler, sueldos y servicios.</p>
+        </div>
+        <div>
+          <pre class="code">=REDONDEAR.MAS(CostosFijos/(PrecioUnitario-CostoVariableUnitario); 0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/punto-de-equilibrio-unidades/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas tasa de conversión entre pasos del embudo comercial toma b2 como cantidad de visitas y b3 como inicios de checkout. pega la fórmula en c3, aplica formato de porcentaje y copia hacia abajo para comparar cada etapa con la anterior. =si.error(b3/b2; &quot;&quot;)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Tasa de conversión entre pasos del embudo comercial</h2>
+          <p>Toma B2 como cantidad de visitas y B3 como inicios de checkout. Pega la fórmula en C3, aplica formato de porcentaje y copia hacia abajo para comparar cada etapa con la anterior.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(B3/B2; &quot;&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/tasa-conversion-embudo/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas precio mayorista automático según cantidad comprada cotiza packs y ventas mayoristas al instante manteniendo el piso de margen protegido. =b2*c2*(1-si.conjunto(b2&gt;=50; 0,2; b2&gt;=20; 0,12; b2&gt;=10; 0,06; verdadero; 0))">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Precio mayorista automático según cantidad comprada</h2>
+          <p>Cotiza packs y ventas mayoristas al instante manteniendo el piso de margen protegido.</p>
+        </div>
+        <div>
+          <pre class="code">=B2*C2*(1-SI.CONJUNTO(B2&gt;=50; 0,2; B2&gt;=20; 0,12; B2&gt;=10; 0,06; VERDADERO; 0))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/descuento-por-volumen/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas promedio.si.conjunto para tiempo medio de entrega por correo compara demora real en días hábiles por operador logístico solo sobre envíos efectivamente entregados. =si.error(promedio.si.conjunto($d$2:$d$500; $b$2:$b$500; f2; $c$2:$c$500; &quot;entregado&quot;); 0)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>PROMEDIO.SI.CONJUNTO para tiempo medio de entrega por correo</h2>
+          <p>Compara demora real en días hábiles por operador logístico solo sobre envíos efectivamente entregados.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(PROMEDIO.SI.CONJUNTO($D$2:$D$500; $B$2:$B$500; F2; $C$2:$C$500; &quot;Entregado&quot;); 0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/promedio-si-conjunto/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas margen promedio ponderado de todo el catálogo con sumaproducto calcula el margen real del negocio ponderado por el volumen en moneda local de cada producto, no un promedio simple engañoso. =si.error(sumaproducto(b2:b50; c2:c50)/suma(b2:b50); 0)">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Margen promedio ponderado de todo el catálogo con SUMAPRODUCTO</h2>
+          <p>Calcula el margen real del negocio ponderado por el volumen en moneda local de cada producto, no un promedio simple engañoso.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(SUMAPRODUCTO(B2:B50; C2:C50)/SUMA(B2:B50); 0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/sumaproducto-ponderado/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fórmulas facturación neta restando notas de crédito sin duplicar signos pon el tipo en b y el importe numérico en c. suma las facturas y descontá el valor absoluto de cada nota de crédito. =sumar.si($b$2:$b$500;&quot;factura&quot;;$c$2:$c$500)-sumaproducto(--($b$2:$b$500=&quot;nota de crédito&quot;);abs($c$2:$c$500))">
+        <div>
+          <span class="tag">Excel · Fórmulas</span>
+          <h2>Facturación neta restando notas de crédito sin duplicar signos</h2>
+          <p>Pon el tipo en B y el importe numérico en C. Suma las facturas y descontá el valor absoluto de cada nota de crédito.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMAR.SI($B$2:$B$500;&quot;Factura&quot;;$C$2:$C$500)-SUMAPRODUCTO(--($B$2:$B$500=&quot;Nota de crédito&quot;);ABS($C$2:$C$500))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/formulas/notas-de-credito-neto/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #n/a cómo corregir el error #n/a en buscarv y buscarx el error #n/a aparece cuando excel o google sheets no encuentran el valor buscado en la columna de referencia, casi siempre por espacios ocultos, texto guardado como número o un código que no existe en el catálogo. =si.error(buscarx(espacios(a2);espacios(catalogo!$a$2:$a$500);catalogo!$c$2:$c$500;&quot;sku faltante&quot;);&quot;revisar código&quot;)">
+        <div>
+          <span class="tag">Excel · #N/A</span>
+          <h2>Cómo corregir el error #N/A en BUSCARV y BUSCARX</h2>
+          <p>El error #N/A aparece cuando Excel o Google Sheets no encuentran el valor buscado en la columna de referencia, casi siempre por espacios ocultos, texto guardado como número o un código que no existe en el catálogo.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(BUSCARX(ESPACIOS(A2);ESPACIOS(Catalogo!$A$2:$A$500);Catalogo!$C$2:$C$500;&quot;SKU faltante&quot;);&quot;Revisar código&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-na-buscarv/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¡valor! cómo corregir el error #¡valor! (#value!) en excel el error #¡valor! surge cuando una operación aritmética intenta sumar, multiplicar o restar una celda que contiene texto, espacios invisibles, símbolos de moneda pegados o un separador decimal distinto al regional. =si.error(valor(sustituir(espacios(b2);&quot;$&quot;;&quot;&quot;))*c2;0)">
+        <div>
+          <span class="tag">Excel · #¡VALOR!</span>
+          <h2>Cómo corregir el error #¡VALOR! (#VALUE!) en Excel</h2>
+          <p>El error #¡VALOR! surge cuando una operación aritmética intenta sumar, multiplicar o restar una celda que contiene texto, espacios invisibles, símbolos de moneda pegados o un separador decimal distinto al regional.</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(VALOR(SUSTITUIR(ESPACIOS(B2);&quot;$&quot;;&quot;&quot;))*C2;0)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-valor-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¡ref! cómo reparar el error #¡ref! en excel y sheets el error #¡ref! indica que la fórmula apunta a una fila, columna u hoja que fue eliminada o sobrescrita, o que una fórmula copiada con referencia relativa se salió de los bordes de la hoja. =suma(tablaventas[importe])">
+        <div>
+          <span class="tag">Excel · #¡REF!</span>
+          <h2>Cómo reparar el error #¡REF! en Excel y Sheets</h2>
+          <p>El error #¡REF! indica que la fórmula apunta a una fila, columna u hoja que fue eliminada o sobrescrita, o que una fórmula copiada con referencia relativa se salió de los bordes de la hoja.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMA(TablaVentas[Importe])</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-ref-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¡div/0! cómo evitar el error #¡div/0! al calcular márgenes y promedios el error #¡div/0! ocurre al dividir por cero o por una celda vacía, muy habitual al calcular margen sobre ventas, ticket promedio o roas en días o productos sin movimientos. =si(b2=0;0;c2/b2)">
+        <div>
+          <span class="tag">Excel · #¡DIV/0!</span>
+          <h2>Cómo evitar el error #¡DIV/0! al calcular márgenes y promedios</h2>
+          <p>El error #¡DIV/0! ocurre al dividir por cero o por una celda vacía, muy habitual al calcular margen sobre ventas, ticket promedio o ROAS en días o productos sin movimientos.</p>
+        </div>
+        <div>
+          <pre class="code">=SI(B2=0;0;C2/B2)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-div0-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¿nombre? cómo solucionar el error #¿nombre? (#name?) en excel el error #¿nombre? aparece cuando excel no reconoce el nombre de una función (por usar inglés en excel en español o viceversa), falta cerrar comillas en un texto o escribiste un rango sin dos puntos. =buscarx(a2;b:b;c:c;&quot;no encontrado&quot;)">
+        <div>
+          <span class="tag">Excel · #¿NOMBRE?</span>
+          <h2>Cómo solucionar el error #¿NOMBRE? (#NAME?) en Excel</h2>
+          <p>El error #¿NOMBRE? aparece cuando Excel no reconoce el nombre de una función (por usar inglés en Excel en español o viceversa), falta cerrar comillas en un texto o escribiste un rango sin dos puntos.</p>
+        </div>
+        <div>
+          <pre class="code">=BUSCARX(A2;B:B;C:C;&quot;No encontrado&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-nombre-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¡desbordamiento! cómo resolver #¡desbordamiento! (#spill!) en matrices dinámicas el error #¡desbordamiento! ocurre cuando una fórmula matricial moderna (filtrar, unicos, buscarx en rango, ordenar) necesita varias celdas vacías debajo o a la derecha y encuentra celdas ocupadas o combinadas. =unicos(a2:a200)">
+        <div>
+          <span class="tag">Excel · #¡DESBORDAMIENTO!</span>
+          <h2>Cómo resolver #¡DESBORDAMIENTO! (#SPILL!) en matrices dinámicas</h2>
+          <p>El error #¡DESBORDAMIENTO! ocurre cuando una fórmula matricial moderna (FILTRAR, UNICOS, BUSCARX en rango, ORDENAR) necesita varias celdas vacías debajo o a la derecha y encuentra celdas ocupadas o combinadas.</p>
+        </div>
+        <div>
+          <pre class="code">=UNICOS(A2:A200)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-desbordamiento-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¡num! cómo corregir el error #¡num! en cálculos financieros y fechas el error #¡num! se dispara cuando una fórmula produce un número imposible matemáticamente (raíz de negativo, tir sin cambio de signo en flujos o fecha final menor a la inicial en sifecha). =si.error(tir(b2:b6;0,1);&quot;revisar signo inicial&quot;)">
+        <div>
+          <span class="tag">Excel · #¡NUM!</span>
+          <h2>Cómo corregir el error #¡NUM! en cálculos financieros y fechas</h2>
+          <p>El error #¡NUM! se dispara cuando una fórmula produce un número imposible matemáticamente (raíz de negativo, TIR sin cambio de signo en flujos o fecha final menor a la inicial en SIFECHA).</p>
+        </div>
+        <div>
+          <pre class="code">=SI.ERROR(TIR(B2:B6;0,1);&quot;Revisar signo inicial&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-num-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¡nulo! cómo solucionar el error #¡nulo! (#null!) en rangos de excel el error #¡nulo! aparece cuando omites los dos puntos (:) o el punto y coma (;) entre dos rangos y dejas un espacio en blanco, que excel interpreta como operador de intersección. =suma(a2:a10)">
+        <div>
+          <span class="tag">Excel · #¡NULO!</span>
+          <h2>Cómo solucionar el error #¡NULO! (#NULL!) en rangos de Excel</h2>
+          <p>El error #¡NULO! aparece cuando omites los dos puntos (:) o el punto y coma (;) entre dos rangos y dejas un espacio en blanco, que Excel interpreta como operador de intersección.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMA(A2:A10)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-nulo-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · #¡calc! cómo resolver el error #¡calc! en filtrar y matrices vacías el error #¡calc! aparece cuando la función filtrar no encuentra ninguna fila que cumpla los criterios y no definiste el tercer argumento opcional (si_vacío). =filtrar(a2:d50;c2:c50=&quot;urgente&quot;;&quot;sin registros&quot;)">
+        <div>
+          <span class="tag">Excel · #¡CALC!</span>
+          <h2>Cómo resolver el error #¡CALC! en FILTRAR y matrices vacías</h2>
+          <p>El error #¡CALC! aparece cuando la función FILTRAR no encuentra ninguna fila que cumpla los criterios y no definiste el tercer argumento opcional (si_vacío).</p>
+        </div>
+        <div>
+          <pre class="code">=FILTRAR(A2:D50;C2:C50=&quot;Urgente&quot;;&quot;Sin registros&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/error-calc-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · circular cómo encontrar y eliminar una referencia circular en excel una referencia circular ocurre cuando una celda depende directa o indirectamente de su propio resultado (por ejemplo, incluir la celda del total dentro del rango de suma), congelando recálculos. =suma(b2:b9)">
+        <div>
+          <span class="tag">Excel · Circular</span>
+          <h2>Cómo encontrar y eliminar una referencia circular en Excel</h2>
+          <p>Una referencia circular ocurre cuando una celda depende directa o indirectamente de su propio resultado (por ejemplo, incluir la celda del total dentro del rango de SUMA), congelando recálculos.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMA(B2:B9)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/referencia-circular-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · fechas texto cómo corregir fechas guardadas como texto que no agrupan por mes cuando importas csv de bancos, pasarelas o crm, muchas fechas llegan como texto («05/12/2026» o formato mm/dd/yyyy), impidiendo ordenar cronológicamente o agrupar por mes en tablas dinámicas. =fecha(derecha(a2;4);extrae(a2;4;2);izquierda(a2;2))">
+        <div>
+          <span class="tag">Excel · Fechas texto</span>
+          <h2>Cómo corregir fechas guardadas como texto que no agrupan por mes</h2>
+          <p>Cuando importas CSV de bancos, pasarelas o CRM, muchas fechas llegan como texto («05/12/2026» o formato MM/DD/YYYY), impidiendo ordenar cronológicamente o agrupar por mes en tablas dinámicas.</p>
+        </div>
+        <div>
+          <pre class="code">=FECHA(DERECHA(A2;4);EXTRAE(A2;4;2);IZQUIERDA(A2;2))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/fechas-como-texto-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · números texto por qué suma devuelve 0 cuando los números están guardados como texto si una columna de importes se importó como texto (con triángulo verde o espacios no separables nbsp), suma() los ignora silenciosamente y reporta totales menores a los reales. =suma(indice(--sustituir(espacios(b2:b50);caracter(160);&quot;&quot;);0))">
+        <div>
+          <span class="tag">Excel · Números texto</span>
+          <h2>Por qué SUMA devuelve 0 cuando los números están guardados como texto</h2>
+          <p>Si una columna de importes se importó como texto (con triángulo verde o espacios no separables NBSP), SUMA() los ignora silenciosamente y reporta totales menores a los reales.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMA(INDICE(--SUSTITUIR(ESPACIOS(B2:B50);CARACTER(160);&quot;&quot;);0))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/numeros-como-texto-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · buscarv falso por qué buscarv devuelve un dato equivocado o el valor anterior cuando omites el cuarto argumento de buscarv (falso o 0), excel usa coincidencia aproximada por defecto y devuelve resultados erróneos silenciosos si la tabla no está ordenada. =buscarv(a2;catalogo!$a$2:$c$500;3;falso)">
+        <div>
+          <span class="tag">Excel · BUSCARV falso</span>
+          <h2>Por qué BUSCARV devuelve un dato equivocado o el valor anterior</h2>
+          <p>Cuando omites el cuarto argumento de BUSCARV (FALSO o 0), Excel usa coincidencia aproximada por defecto y devuelve resultados erróneos silenciosos si la tabla no está ordenada.</p>
+        </div>
+        <div>
+          <pre class="code">=BUSCARV(A2;Catalogo!$A$2:$C$500;3;FALSO)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/buscarv-no-encuentra-coincidencia/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · sumar.si.conjunto cómo corregir #¡valor! en sumar.si.conjunto por rangos desiguales sumar.si.conjunto exige que el rango de suma y todos los rangos de criterio tengan exactamente la misma cantidad de filas; una fila de diferencia dispara #¡valor!. =sumar.si.conjunto(tabla[importe];tabla[estado];&quot;pagado&quot;)">
+        <div>
+          <span class="tag">Excel · SUMAR.SI.CONJUNTO</span>
+          <h2>Cómo corregir #¡VALOR! en SUMAR.SI.CONJUNTO por rangos desiguales</h2>
+          <p>SUMAR.SI.CONJUNTO exige que el rango de suma y todos los rangos de criterio tengan exactamente la misma cantidad de filas; una fila de diferencia dispara #¡VALOR!.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMAR.SI.CONJUNTO(Tabla[Importe];Tabla[Estado];&quot;Pagado&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/sumar-si-conjunto-rangos-desiguales/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · dinámica desactualizada por qué tu tabla dinámica no incluye las filas nuevas del mes las tablas dinámicas basadas en rangos fijos (a1:f200) dejan fuera las filas nuevas que agregas debajo (fila 201 en adelante) aunque presiones actualizar. origen en tabla: tablaventas">
+        <div>
+          <span class="tag">Excel · Dinámica desactualizada</span>
+          <h2>Por qué tu tabla dinámica no incluye las filas nuevas del mes</h2>
+          <p>Las tablas dinámicas basadas en rangos fijos (A1:F200) dejan fuera las filas nuevas que agregas debajo (fila 201 en adelante) aunque presiones Actualizar.</p>
+        </div>
+        <div>
+          <pre class="code">Origen en Tabla: TablaVentas</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/tabla-dinamica-no-actualiza/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · duplicados cómo detectar y evitar duplicados al cruzar ventas y clientes cuando la tabla catálogo contiene un mismo id repetido, los cruces multiplican filas o toman solo la primera coincidencia y ocultan errores de precios o cobranzas. =contar.si(catalogo!$a$2:$a$500;a2)&gt;1">
+        <div>
+          <span class="tag">Excel · Duplicados</span>
+          <h2>Cómo detectar y evitar duplicados al cruzar ventas y clientes</h2>
+          <p>Cuando la tabla catálogo contiene un mismo ID repetido, los cruces multiplican filas o toman solo la primera coincidencia y ocultan errores de precios o cobranzas.</p>
+        </div>
+        <div>
+          <pre class="code">=CONTAR.SI(Catalogo!$A$2:$A$500;A2)&gt;1</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/duplicados-en-cruce-datos/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · pq tipo cómo evitar errores de conversión de tipo en power query al importar csv o excel con configuraciones regionales distintas (punto vs coma decimal o fecha mdy vs dmy), el paso automático «tipo cambiado» de power query genera filas con error. usar tipo con configuración regional (en-us o es-es)">
+        <div>
+          <span class="tag">Excel · PQ Tipo</span>
+          <h2>Cómo evitar errores de conversión de tipo en Power Query</h2>
+          <p>Al importar CSV o Excel con configuraciones regionales distintas (punto vs coma decimal o fecha MDY vs DMY), el paso automático «Tipo cambiado» de Power Query genera filas con Error.</p>
+        </div>
+        <div>
+          <pre class="code">Usar tipo con configuración regional (en-US o es-ES)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/power-query-error-tipo-columna/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · pq ruta cómo evitar que power query falle al mover carpetas o cambiar de pc las consultas generadas con rutas absolutas (`c:\users\...`) se rompen apenas envías el libro a un colega o cambias el nombre de la carpeta mensual. parámetro carpetaorigen + folder.files(carpetaorigen)">
+        <div>
+          <span class="tag">Excel · PQ Ruta</span>
+          <h2>Cómo evitar que Power Query falle al mover carpetas o cambiar de PC</h2>
+          <p>Las consultas generadas con rutas absolutas (`C:\Users\...`) se rompen apenas envías el libro a un colega o cambias el nombre de la carpeta mensual.</p>
+        </div>
+        <div>
+          <pre class="code">Parámetro CarpetaOrigen + Folder.Files(CarpetaOrigen)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/power-query-ruta-archivo-rota/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · texto literal por qué excel muestra la fórmula escrita en vez del resultado si ves `=suma(b2:b10)` impreso literalmente en la celda, la celda tenía formato texto antes de escribir la fórmula o está activado el modo mostrar fórmulas. cambiar formato a general + f2 + enter">
+        <div>
+          <span class="tag">Excel · Texto literal</span>
+          <h2>Por qué Excel muestra la fórmula escrita en vez del resultado</h2>
+          <p>Si ves `=SUMA(B2:B10)` impreso literalmente en la celda, la celda tenía formato Texto antes de escribir la fórmula o está activado el modo Mostrar fórmulas.</p>
+        </div>
+        <div>
+          <pre class="code">Cambiar formato a General + F2 + Enter</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/formula-muestra-texto-no-calcula/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · porcentaje ×100 por qué excel muestra 2500 % cuando escribes 25 y aplicas formato % excel almacena los porcentajes como fracciones decimales (0,25 = 25 %). aplicar formato % a un número entero como 25 lo multiplica visualmente por 100. escribir 0,25 (o 25%) antes de multiplicar">
+        <div>
+          <span class="tag">Excel · Porcentaje ×100</span>
+          <h2>Por qué Excel muestra 2500 % cuando escribes 25 y aplicas formato %</h2>
+          <p>Excel almacena los porcentajes como fracciones decimales (0,25 = 25 %). Aplicar formato % a un número entero como 25 lo multiplica visualmente por 100.</p>
+        </div>
+        <div>
+          <pre class="code">Escribir 0,25 (o 25%) antes de multiplicar</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/porcentajes-multiplicados-100/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · falta $ por qué la fórmula funciona en la fila 2 y falla al arrastrarla al copiar una fórmula hacia abajo, excel desplaza las referencias relativas (b1 pasa a b2, b3...); si una celda guarda un tipo de cambio, iva o comisión única, debes fijarla con $. =b2*$e$1">
+        <div>
+          <span class="tag">Excel · Falta $</span>
+          <h2>Por qué la fórmula funciona en la fila 2 y falla al arrastrarla</h2>
+          <p>Al copiar una fórmula hacia abajo, Excel desplaza las referencias relativas (B1 pasa a B2, B3...); si una celda guarda un tipo de cambio, IVA o comisión única, debes fijarla con $.</p>
+        </div>
+        <div>
+          <pre class="code">=B2*$E$1</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/referencia-absoluta-olvidada/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · coma vs ; error de sintaxis en excel: cuándo usar punto y coma (;) o coma (,) según la configuración regional del sistema operativo (españa y gran parte de latinoamérica usan ; mientras méxico y ee. uu. suelen usar ,), pegar una fórmula con el separador opuesto dispara un error de sintaxis. =si(a2&gt;10;&quot;alto&quot;;&quot;bajo&quot;)">
+        <div>
+          <span class="tag">Excel · Coma vs ;</span>
+          <h2>Error de sintaxis en Excel: cuándo usar punto y coma (;) o coma (,)</h2>
+          <p>Según la configuración regional del sistema operativo (España y gran parte de Latinoamérica usan ; mientras México y EE. UU. suelen usar ,), pegar una fórmula con el separador opuesto dispara un error de sintaxis.</p>
+        </div>
+        <div>
+          <pre class="code">=SI(A2&gt;10;&quot;Alto&quot;;&quot;Bajo&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/separador-coma-punto-y-coma/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · si anidado cómo reemplazar 5 si() anidados ilegibles por si.conjunto o buscarx anidar demasiados si() produce paréntesis perdidos, rangos superpuestos y reglas imposibles de auditar cuando cambian las escalas de comisiones o descuentos. =buscarx(a2;$e$2:$e$5;$f$2:$f$5;0;-1)">
+        <div>
+          <span class="tag">Excel · SI anidado</span>
+          <h2>Cómo reemplazar 5 SI() anidados ilegibles por SI.CONJUNTO o BUSCARX</h2>
+          <p>Anidar demasiados SI() produce paréntesis perdidos, rangos superpuestos y reglas imposibles de auditar cuando cambian las escalas de comisiones o descuentos.</p>
+        </div>
+        <div>
+          <pre class="code">=BUSCARX(A2;$E$2:$E$5;$F$2:$F$5;0;-1)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/si-anidado-complejo/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · contar.si fechas cómo contar registros entre dos fechas sin que contar.si.conjunto dé 0 al filtrar fechas en contar.si.conjunto o sumar.si.conjunto, escribir &quot;&gt;=f1&quot; compara contra el texto literal «f1» en vez del valor de la celda. =contar.si.conjunto(a2:a50;&quot;&gt;=&quot;&amp;f1;a2:a50;&quot;&lt;=&quot;&amp;g1)">
+        <div>
+          <span class="tag">Excel · CONTAR.SI fechas</span>
+          <h2>Cómo contar registros entre dos fechas sin que CONTAR.SI.CONJUNTO dé 0</h2>
+          <p>Al filtrar fechas en CONTAR.SI.CONJUNTO o SUMAR.SI.CONJUNTO, escribir &quot;&gt;=F1&quot; compara contra el texto literal «F1» en vez del valor de la celda.</p>
+        </div>
+        <div>
+          <pre class="code">=CONTAR.SI.CONJUNTO(A2:A50;&quot;&gt;=&quot;&amp;F1;A2:A50;&quot;&lt;=&quot;&amp;G1)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/contar-si-mayores-fechas/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · buscarx 2 claves cómo buscar con dos criterios a la vez en excel (cliente + mes) buscarv solo admite una columna clave; para cruzar por dos condiciones simultáneas (como producto + país o cliente + mes), concatena claves o multiplica condiciones booleanas en buscarx. =buscarx(1;(datos!$a$2:$a$500=a2)*(datos!$b$2:$b$500=b2);datos!$d$2:$d$500;&quot;sin dato&quot;)">
+        <div>
+          <span class="tag">Excel · BUSCARX 2 claves</span>
+          <h2>Cómo buscar con dos criterios a la vez en Excel (cliente + mes)</h2>
+          <p>BUSCARV solo admite una columna clave; para cruzar por dos condiciones simultáneas (como Producto + País o Cliente + Mes), concatena claves o multiplica condiciones booleanas en BUSCARX.</p>
+        </div>
+        <div>
+          <pre class="code">=BUSCARX(1;(Datos!$A$2:$A$500=A2)*(Datos!$B$2:$B$500=B2);Datos!$D$2:$D$500;&quot;Sin dato&quot;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/buscarx-dos-criterios/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · suma filtrada por qué suma no cambia cuando filtras una tabla y cómo usar subtotales la función suma() siempre suma todas las filas del rango, incluidas las filas ocultas por un autofiltro, lo que lleva a leer totales falsos al filtrar por país o vendedor. =subtotales(9;d2:d500)">
+        <div>
+          <span class="tag">Excel · SUMA filtrada</span>
+          <h2>Por qué SUMA no cambia cuando filtras una tabla y cómo usar SUBTOTALES</h2>
+          <p>La función SUMA() siempre suma todas las filas del rango, incluidas las filas ocultas por un autofiltro, lo que lleva a leer totales falsos al filtrar por país o vendedor.</p>
+        </div>
+        <div>
+          <pre class="code">=SUBTOTALES(9;D2:D500)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/suma-con-filtros-subtotales/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · espacios ocultos cómo limpiar caracteres invisibles y saltos de línea al importar datos al exportar desde crm, erp o páginas web aparecen espacios no separables (char 160) y saltos de línea ocultos que hacen fallar cruces y duplican etiquetas en tablas dinámicas. =espacios(limpiar(sustituir(a2;caracter(160);&quot; &quot;)))">
+        <div>
+          <span class="tag">Excel · Espacios ocultos</span>
+          <h2>Cómo limpiar caracteres invisibles y saltos de línea al importar datos</h2>
+          <p>Al exportar desde CRM, ERP o páginas web aparecen espacios no separables (CHAR 160) y saltos de línea ocultos que hacen fallar cruces y duplican etiquetas en tablas dinámicas.</p>
+        </div>
+        <div>
+          <pre class="code">=ESPACIOS(LIMPIAR(SUSTITUIR(A2;CARACTER(160);&quot; &quot;)))</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/espacios-invisibles-csv/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="excel · promedio ponderado por qué promedio() miente en márgenes y precios y cómo usar sumaproducto sacar un promedio simple de porcentajes o precios unitarios trata igual un producto con 1 venta que otro con 500 ventas, distorsionando completamente el margen real del negocio. =sumaproducto(b2:b20;c2:c20)/suma(b2:b20)">
+        <div>
+          <span class="tag">Excel · Promedio ponderado</span>
+          <h2>Por qué PROMEDIO() miente en márgenes y precios y cómo usar SUMAPRODUCTO</h2>
+          <p>Sacar un promedio simple de porcentajes o precios unitarios trata igual un producto con 1 venta que otro con 500 ventas, distorsionando completamente el margen real del negocio.</p>
+        </div>
+        <div>
+          <pre class="code">=SUMAPRODUCTO(B2:B20;C2:C20)/SUMA(B2:B20)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/excel/errores/promedio-ponderado-excel/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo corregir el error de group by con columnas no agregadas en sql en sql estándar (postgresql, sql server, mysql estricto), toda columna del select que no esté dentro de sum, count, avg, min o max debe figurar en el group by. select cliente_id, pais, sum(total) as facturacion
+from ventas
+where estado = &#39;pagado&#39;
+group by cliente_id, pais;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo corregir el error de GROUP BY con columnas no agregadas en SQL</h2>
+          <p>En SQL estándar (PostgreSQL, SQL Server, MySQL estricto), toda columna del SELECT que no esté dentro de SUM, COUNT, AVG, MIN o MAX debe figurar en el GROUP BY.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT cliente_id, pais, SUM(total) AS facturacion
+FROM ventas
+WHERE estado = &#39;pagado&#39;
+GROUP BY cliente_id, pais;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-group-by-columna-no-agregada/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error por qué un join duplica la facturación en sql y cómo evitarlo unir una tabla de pedidos con otra de ítems o pagos que tiene múltiples filas por pedido multiplica el importe del encabezado tantas veces como filas coincidan. with pagos_ok as (
+  select pedido_id, sum(monto) as cobrado
+  from pagos where estado = &#39;aprobado&#39;
+  group by pedido_id
+)
+select p.pais, sum(p.total) as ventas, sum(po.cobrado) as cobrado
+from pedidos p
+left join pagos_ok po on po.pedido_id = p.id
+group by p.pais;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Por qué un JOIN duplica la facturación en SQL y cómo evitarlo</h2>
+          <p>Unir una tabla de pedidos con otra de ítems o pagos que tiene múltiples filas por pedido multiplica el importe del encabezado tantas veces como filas coincidan.</p>
+        </div>
+        <div>
+          <pre class="code">WITH pagos_ok AS (
+  SELECT pedido_id, SUM(monto) AS cobrado
+  FROM pagos WHERE estado = &#39;aprobado&#39;
+  GROUP BY pedido_id
+)
+SELECT p.pais, SUM(p.total) AS ventas, SUM(po.cobrado) AS cobrado
+FROM pedidos p
+LEFT JOIN pagos_ok po ON po.pedido_id = p.id
+GROUP BY p.pais;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-join-duplica-ventas/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error por qué where columna = null o != &#39;x&#39; ignora filas en sql en sql, null representa valor desconocido y cualquier comparación con = o != devuelve unknown (nunca true), excluyendo filas inesperadamente. select * from clientes
+where telefono is null
+   or telefono &lt;&gt; &#39;sin_dato&#39;;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Por qué WHERE columna = NULL o != &#39;x&#39; ignora filas en SQL</h2>
+          <p>En SQL, NULL representa valor desconocido y cualquier comparación con = o != devuelve UNKNOWN (nunca TRUE), excluyendo filas inesperadamente.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT * FROM clientes
+WHERE telefono IS NULL
+   OR telefono &lt;&gt; &#39;sin_dato&#39;;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-null-en-where-no-funciona/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo evitar division by zero al calcular tasas y márgenes en sql dividir ingresos entre visitas o margen entre ventas cuando el denominador es 0 aborta toda la consulta en postgresql/sql server o devuelve null sin control. select campana,
+       round(coalesce(clics * 100.0 / nullif(impresiones, 0), 0), 2) as ctr
+from anuncios;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo evitar Division by zero al calcular tasas y márgenes en SQL</h2>
+          <p>Dividir ingresos entre visitas o margen entre ventas cuando el denominador es 0 aborta toda la consulta en PostgreSQL/SQL Server o devuelve NULL sin control.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT campana,
+       ROUND(COALESCE(clics * 100.0 / NULLIF(impresiones, 0), 0), 2) AS ctr
+FROM anuncios;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-division-por-cero/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo resolver «ambiguous column name» en consultas con join el error de columna ambigua ocurre cuando dos tablas unidas comparten el mismo nombre de campo (id, created_at, estado) y lo escribes sin prefijo de alias. select p.id as pedido_id, p.estado, c.pais, p.total
+from pedidos p
+join clientes c on p.cliente_id = c.id;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo resolver «ambiguous column name» en consultas con JOIN</h2>
+          <p>El error de columna ambigua ocurre cuando dos tablas unidas comparten el mismo nombre de campo (id, created_at, estado) y lo escribes sin prefijo de alias.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT p.id AS pedido_id, p.estado, c.pais, p.total
+FROM pedidos p
+JOIN clientes c ON p.cliente_id = c.id;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-columna-ambigua-join/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cuándo usar where vs having en sql sin errores de agregación usar sum() o count() dentro de where lanza error porque where filtra filas antes de agrupar; los filtros sobre resultados agregados siempre van en having. select sku, count(*) as n
+from ventas
+where estado = &#39;pagado&#39;
+group by sku
+having count(*) &gt; 1;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cuándo usar WHERE vs HAVING en SQL sin errores de agregación</h2>
+          <p>Usar SUM() o COUNT() dentro de WHERE lanza error porque WHERE filtra filas antes de agrupar; los filtros sobre resultados agregados siempre van en HAVING.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT sku, COUNT(*) AS n
+FROM ventas
+WHERE estado = &#39;pagado&#39;
+GROUP BY sku
+HAVING COUNT(*) &gt; 1;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-having-vs-where/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error por qué un where sobre la tabla derecha convierte tu left join en inner join si haces left join para conservar clientes sin compras, pero pones una condición sobre la tabla derecha en el where, eliminas todas las filas donde no hubo coincidencia (null). select c.id, count(v.id) as compras
+from clientes c
+left join ventas v
+  on v.cliente_id = c.id and v.estado = &#39;pagado&#39;
+group by c.id;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Por qué un WHERE sobre la tabla derecha convierte tu LEFT JOIN en INNER JOIN</h2>
+          <p>Si haces LEFT JOIN para conservar clientes sin compras, pero pones una condición sobre la tabla derecha en el WHERE, eliminas todas las filas donde no hubo coincidencia (NULL).</p>
+        </div>
+        <div>
+          <pre class="code">SELECT c.id, COUNT(v.id) AS compras
+FROM clientes c
+LEFT JOIN ventas v
+  ON v.cliente_id = c.id AND v.estado = &#39;pagado&#39;
+GROUP BY c.id;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-left-join-se-vuelve-inner/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo contar clientes únicos sin inflar cifras con count(*) count(*) cuenta filas (pedidos o ítems), no personas; si un cliente compró 4 veces en el mes, count(*) lo cuenta 4 veces. select pais,
+       count(*) as pedidos,
+       count(distinct cliente_id) as clientes_unicos
+from ventas
+where estado = &#39;pagado&#39;
+group by pais;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo contar clientes únicos sin inflar cifras con COUNT(*)</h2>
+          <p>COUNT(*) cuenta filas (pedidos o ítems), no personas; si un cliente compró 4 veces en el mes, COUNT(*) lo cuenta 4 veces.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT pais,
+       COUNT(*) AS pedidos,
+       COUNT(DISTINCT cliente_id) AS clientes_unicos
+FROM ventas
+WHERE estado = &#39;pagado&#39;
+GROUP BY pais;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-count-distinct-mal-calculado/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo corregir «subquery returns more than 1 row» en sql comparar un campo con `= (select ...)` falla apenas la subconsulta devuelve dos o más resultados. select p.* from pedidos p
+where exists (
+  select 1 from clientes c
+  where c.id = p.cliente_id and c.pais = &#39;mx&#39;
+);">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo corregir «subquery returns more than 1 row» en SQL</h2>
+          <p>Comparar un campo con `= (SELECT ...)` falla apenas la subconsulta devuelve dos o más resultados.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT p.* FROM pedidos p
+WHERE EXISTS (
+  SELECT 1 FROM clientes c
+  WHERE c.id = p.cliente_id AND c.pais = &#39;MX&#39;
+);</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-subconsulta-varias-filas/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error por qué sum() devuelve null cuando no hay filas y cómo fijar 0 cuando un filtro no encuentra ventas en un período, sum() devuelve null, y cualquier resta posterior (ingresos - gastos) también se vuelve null. select coalesce(sum(total), 0) - 500 as neto
+from ventas where dia = &#39;2026-12-06&#39;;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Por qué SUM() devuelve NULL cuando no hay filas y cómo fijar 0</h2>
+          <p>Cuando un filtro no encuentra ventas en un período, SUM() devuelve NULL, y cualquier resta posterior (ingresos - gastos) también se vuelve NULL.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT COALESCE(SUM(total), 0) - 500 AS neto
+FROM ventas WHERE dia = &#39;2026-12-06&#39;;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-sum-devuelve-null/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo auditar filas duplicadas en sql antes de cerrar un reporte las importaciones repetidas de csv o webhooks reintentados suelen duplicar ventas idénticas si la tabla carece de restricción unique. select pedido_externo, count(*) as repeticiones, sum(total) as suma_bruta
+from ventas
+group by pedido_externo
+having count(*) &gt; 1;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo auditar filas duplicadas en SQL antes de cerrar un reporte</h2>
+          <p>Las importaciones repetidas de CSV o webhooks reintentados suelen duplicar ventas idénticas si la tabla carece de restricción UNIQUE.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT pedido_externo, COUNT(*) AS repeticiones, SUM(total) AS suma_bruta
+FROM ventas
+GROUP BY pedido_externo
+HAVING COUNT(*) &gt; 1;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-duplicados-sin-clave-unica/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error por qué las fechas dd/mm/yyyy ordenan mal en sql y cómo usar iso-8601 ordenar texto en formato `05/12/2026` agrupa todos los días «05» de todos los meses juntos en vez de ordenar cronológicamente. select * from ventas
+order by substr(fecha_dmy,7,4) || &#39;-&#39; || substr(fecha_dmy,4,2) || &#39;-&#39; || substr(fecha_dmy,1,2) desc;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Por qué las fechas DD/MM/YYYY ordenan mal en SQL y cómo usar ISO-8601</h2>
+          <p>Ordenar texto en formato `05/12/2026` agrupa todos los días «05» de todos los meses juntos en vez de ordenar cronológicamente.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT * FROM ventas
+ORDER BY substr(fecha_dmy,7,4) || &#39;-&#39; || substr(fecha_dmy,4,2) || &#39;-&#39; || substr(fecha_dmy,1,2) DESC;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-fechas-texto-orden-incorrecto/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo usar case when para segmentar clientes sin huecos ni null omitir la cláusula else o escribir los umbrales en el orden equivocado deja filas en null o clasifica tickets altos en el segmento bajo. select id,
+  case when total &gt;= 100 then &#39;alto&#39;
+       when total &gt;= 10 then &#39;medio&#39;
+       else &#39;inicial&#39; end as tier
+from ventas;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo usar CASE WHEN para segmentar clientes sin huecos ni NULL</h2>
+          <p>Omitir la cláusula ELSE o escribir los umbrales en el orden equivocado deja filas en NULL o clasifica tickets altos en el segmento bajo.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT id,
+  CASE WHEN total &gt;= 100 THEN &#39;Alto&#39;
+       WHEN total &gt;= 10 THEN &#39;Medio&#39;
+       ELSE &#39;Inicial&#39; END AS tier
+FROM ventas;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-case-when-sin-else/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error por qué 3 / 4 devuelve 0 en sqlite y postgresql dividir dos columnas integer ejecuta división entera y descarta todos los decimales (3/4 = 0), arruinando tasas de conversión. select round(cast(aprobados as real) / nullif(intentos, 0), 4) as tasa
+from examenes;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Por qué 3 / 4 devuelve 0 en SQLite y PostgreSQL</h2>
+          <p>Dividir dos columnas INTEGER ejecuta división entera y descarta todos los decimales (3/4 = 0), arruinando tasas de conversión.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT ROUND(CAST(aprobados AS REAL) / NULLIF(intentos, 0), 4) AS tasa
+FROM examenes;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-division-entera-truncada/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error union vs union all: por qué pierdes filas o lentitud al combinar tablas union elimina automáticamente filas idénticas ordenando todo el conjunto (más lento y a veces borra dos ventas legítimas del mismo importe); union all conserva todo. select &#39;mx&#39; as pais, dia, monto from ventas_mx
+union all
+select &#39;co&#39; as pais, dia, monto from ventas_co;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>UNION vs UNION ALL: por qué pierdes filas o lentitud al combinar tablas</h2>
+          <p>UNION elimina automáticamente filas idénticas ordenando todo el conjunto (más lento y a veces borra dos ventas legítimas del mismo importe); UNION ALL conserva todo.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT &#39;MX&#39; AS pais, dia, monto FROM ventas_mx
+UNION ALL
+SELECT &#39;CO&#39; AS pais, dia, monto FROM ventas_co;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-union-vs-union-all/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="sql · error cómo buscar texto sin distinguir mayúsculas ni espacios en sql en postgresql like distingue mayúsculas y minúsculas, y los correos o etiquetas con espacios al borde no coinciden en búsquedas exactas. select * from cursos where lower(trim(titulo)) like &#39;%excel%&#39;;">
+        <div>
+          <span class="tag">SQL · Error</span>
+          <h2>Cómo buscar texto sin distinguir mayúsculas ni espacios en SQL</h2>
+          <p>En PostgreSQL LIKE distingue mayúsculas y minúsculas, y los correos o etiquetas con espacios al borde no coinciden en búsquedas exactas.</p>
+        </div>
+        <div>
+          <pre class="code">SELECT * FROM cursos WHERE LOWER(TRIM(titulo)) LIKE &#39;%excel%&#39;;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/sql-like-sensible-mayusculas/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo corregir keyerror al leer json o diccionarios en python keyerror aparece al acceder con `datos[&#39;clave&#39;]` a un campo opcional que no vino en esa respuesta de api o fila de archivo. pais = (payload.get(&#39;cliente&#39;) or {}).get(&#39;pais&#39;, &#39;intl&#39;)">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo corregir KeyError al leer JSON o diccionarios en Python</h2>
+          <p>KeyError aparece al acceder con `datos[&#39;clave&#39;]` a un campo opcional que no vino en esa respuesta de API o fila de archivo.</p>
+        </div>
+        <div>
+          <pre class="code">pais = (payload.get(&#39;cliente&#39;) or {}).get(&#39;pais&#39;, &#39;INTL&#39;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-keyerror-diccionario/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo resolver typeerror: &#39;nonetype&#39; object is not subscriptable ocurre al intentar indexar (`obj[0]` o `obj[&#39;id&#39;]`) una variable que vale `none`, normalmente porque una búsqueda en base de datos o función no devolvió nada. fila = buscar_pedido(id_pedido)
+if fila is none:
+    raise valueerror(f&#39;pedido no encontrado: {id_pedido}&#39;)
+print(fila[&#39;total&#39;])">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo resolver TypeError: &#39;NoneType&#39; object is not subscriptable</h2>
+          <p>Ocurre al intentar indexar (`obj[0]` o `obj[&#39;id&#39;]`) una variable que vale `None`, normalmente porque una búsqueda en base de datos o función no devolvió nada.</p>
+        </div>
+        <div>
+          <pre class="code">fila = buscar_pedido(id_pedido)
+if fila is None:
+    raise ValueError(f&#39;Pedido no encontrado: {id_pedido}&#39;)
+print(fila[&#39;total&#39;])</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-typeerror-nonetype-subscriptable/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo evitar json.decoder.jsondecodeerror al consumir apis en python jsondecodeerror aparece cuando intentas ejecutar `res.json()` sobre una respuesta vacía (204), una página html de error (502/404) o un archivo corrupto. if not response.ok:
+    raise runtimeerror(f&#39;http {response.status_code}&#39;)
+try:
+    data = response.json()
+except valueerror as err:
+    raise runtimeerror(&#39;respuesta no es json válido&#39;) from err">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo evitar json.decoder.JSONDecodeError al consumir APIs en Python</h2>
+          <p>JSONDecodeError aparece cuando intentas ejecutar `res.json()` sobre una respuesta vacía (204), una página HTML de error (502/404) o un archivo corrupto.</p>
+        </div>
+        <div>
+          <pre class="code">if not response.ok:
+    raise RuntimeError(f&#39;HTTP {response.status_code}&#39;)
+try:
+    data = response.json()
+except ValueError as err:
+    raise RuntimeError(&#39;Respuesta no es JSON válido&#39;) from err</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-jsondecodeerror-api/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo corregir unicodedecodeerror al abrir archivos csv en python excel en español suele exportar csv en `latin-1` (`cp1252`) o `utf-8` con bom; abrirlos sin indicar codificación falla al encontrar tildes o la letra `ñ`. for enc in (&#39;utf-8-sig&#39;, &#39;cp1252&#39;):
+    try:
+        with open(&#39;ventas.csv&#39;, encoding=enc, newline=&#39;&#39;) as f:
+            filas = list(csv.dictreader(f))
+        break
+    except unicodedecodeerror:
+        continue">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo corregir UnicodeDecodeError al abrir archivos CSV en Python</h2>
+          <p>Excel en español suele exportar CSV en `latin-1` (`cp1252`) o `utf-8` con BOM; abrirlos sin indicar codificación falla al encontrar tildes o la letra `ñ`.</p>
+        </div>
+        <div>
+          <pre class="code">for enc in (&#39;utf-8-sig&#39;, &#39;cp1252&#39;):
+    try:
+        with open(&#39;ventas.csv&#39;, encoding=enc, newline=&#39;&#39;) as f:
+            filas = list(csv.DictReader(f))
+        break
+    except UnicodeDecodeError:
+        continue</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-unicodedecodeerror-csv/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error por qué 0.1 + 0.2 != 0.3 en python y cómo calcular dinero con decimal los números binarios `float` acumulan errores de redondeo (0.1 + 0.2 = 0.30000000000000004) que hacen fallar conciliaciones de facturas al centavo. from decimal import decimal, round_half_up
+total = (decimal(&#39;0.10&#39;) + decimal(&#39;0.20&#39;)).quantize(decimal(&#39;0.01&#39;), rounding=round_half_up)
+assert total == decimal(&#39;0.30&#39;)">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Por qué 0.1 + 0.2 != 0.3 en Python y cómo calcular dinero con Decimal</h2>
+          <p>Los números binarios `float` acumulan errores de redondeo (0.1 + 0.2 = 0.30000000000000004) que hacen fallar conciliaciones de facturas al centavo.</p>
+        </div>
+        <div>
+          <pre class="code">from decimal import Decimal, ROUND_HALF_UP
+total = (Decimal(&#39;0.10&#39;) + Decimal(&#39;0.20&#39;)).quantize(Decimal(&#39;0.01&#39;), rounding=ROUND_HALF_UP)
+assert total == Decimal(&#39;0.30&#39;)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-float-dinero-precision/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo convertir importes con coma decimal (&quot;1.250,50&quot;) sin valueerror `float(&#39;1.250,50&#39;)` lanza valueerror en python porque espera punto decimal y sin separadores de miles. from decimal import decimal
+limpio = &#39;1.250,50&#39;.replace(&#39;.&#39;, &#39;&#39;).replace(&#39;,&#39;, &#39;.&#39;)
+importe = decimal(limpio)">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo convertir importes con coma decimal (&quot;1.250,50&quot;) sin ValueError</h2>
+          <p>`float(&#39;1.250,50&#39;)` lanza ValueError en Python porque espera punto decimal y sin separadores de miles.</p>
+        </div>
+        <div>
+          <pre class="code">from decimal import Decimal
+limpio = &#39;1.250,50&#39;.replace(&#39;.&#39;, &#39;&#39;).replace(&#39;,&#39;, &#39;.&#39;)
+importe = Decimal(limpio)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-valueerror-float-coma/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo corregir indexerror: list index out of range en python indexerror aparece al pedir `items[0]` de una lista vacía o iterar hasta `len(items)` con índice desplazado. primero = resultados[0] if resultados else none">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo corregir IndexError: list index out of range en Python</h2>
+          <p>IndexError aparece al pedir `items[0]` de una lista vacía o iterar hasta `len(items)` con índice desplazado.</p>
+        </div>
+        <div>
+          <pre class="code">primero = resultados[0] if resultados else None</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-indexerror-lista/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo evitar zerodivisionerror al calcular tasas y promedios en python dividir por `len(lista)` o por `visitas` cuando el conjunto filtrado está vacío detiene el script con zerodivisionerror. promedio = sum(montos) / len(montos) if montos else 0.0">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo evitar ZeroDivisionError al calcular tasas y promedios en Python</h2>
+          <p>Dividir por `len(lista)` o por `visitas` cuando el conjunto filtrado está vacío detiene el script con ZeroDivisionError.</p>
+        </div>
+        <div>
+          <pre class="code">promedio = sum(montos) / len(montos) if montos else 0.0</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-zerodivisionerror-promedio/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo leer csv separados por punto y coma (;) en python sin juntar columnas excel en español exporta csv separados por `;`, pero `csv.dictreader` usa `,` por defecto y mete toda la fila en una sola clave. muestra = f.read(2048); f.seek(0)
+delimiter = &#39;;&#39; if muestra.count(&#39;;&#39;) &gt; muestra.count(&#39;,&#39;) else &#39;,&#39;
+reader = csv.dictreader(f, delimiter=delimiter)">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo leer CSV separados por punto y coma (;) en Python sin juntar columnas</h2>
+          <p>Excel en español exporta CSV separados por `;`, pero `csv.DictReader` usa `,` por defecto y mete toda la fila en una sola clave.</p>
+        </div>
+        <div>
+          <pre class="code">muestra = f.read(2048); f.seek(0)
+delimiter = &#39;;&#39; if muestra.count(&#39;;&#39;) &gt; muestra.count(&#39;,&#39;) else &#39;,&#39;
+reader = csv.DictReader(f, delimiter=delimiter)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-csv-delimitador-punto-y-coma/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo solucionar typeerror: can only concatenate str (not &quot;int&quot;) to str concatenar texto y números con `+` falla en python porque no convierte números a texto implícitamente. mensaje = f&#39;total: usd {total:.2f}&#39;">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo solucionar TypeError: can only concatenate str (not &quot;int&quot;) to str</h2>
+          <p>Concatenar texto y números con `+` falla en Python porque no convierte números a texto implícitamente.</p>
+        </div>
+        <div>
+          <pre class="code">mensaje = f&#39;Total: USD {total:.2f}&#39;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-typeerror-str-int/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo corregir attributeerror: &#39;nonetype&#39; object has no attribute &#39;strip&#39; ocurre al llamar `.strip()` o `.lower()` sobre un valor faltante (`none`) de una base de datos o json. correo = str(registro.get(&#39;email&#39;) or &#39;&#39;).strip().lower()">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo corregir AttributeError: &#39;NoneType&#39; object has no attribute &#39;strip&#39;</h2>
+          <p>Ocurre al llamar `.strip()` o `.lower()` sobre un valor faltante (`None`) de una base de datos o JSON.</p>
+        </div>
+        <div>
+          <pre class="code">correo = str(registro.get(&#39;email&#39;) or &#39;&#39;).strip().lower()</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-attributeerror-none-strip/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo evitar filenotfounderror usando pathlib en python las rutas relativas dependen de la carpeta desde donde lanzas la terminal; usar `pathlib.path(__file__).resolve().parent` fija la raíz real del script. from pathlib import path
+base = path(__file__).resolve().parent
+ruta = base / &#39;datos&#39; / &#39;ventas.csv&#39;">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo evitar FileNotFoundError usando pathlib en Python</h2>
+          <p>Las rutas relativas dependen de la carpeta desde donde lanzas la terminal; usar `pathlib.Path(__file__).resolve().parent` fija la raíz real del script.</p>
+        </div>
+        <div>
+          <pre class="code">from pathlib import Path
+BASE = Path(__file__).resolve().parent
+ruta = BASE / &#39;datos&#39; / &#39;ventas.csv&#39;</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-filenotfounderror-ruta/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error por qué una lista como argumento por defecto acumula datos entre llamadas escribir `def agregar(x, lista=[]):` crea una sola lista compartida en memoria que conserva elementos de llamadas anteriores. def agregar(item, carrito=none):
+    if carrito is none:
+        carrito = []
+    carrito.append(item)
+    return carrito">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Por qué una lista como argumento por defecto acumula datos entre llamadas</h2>
+          <p>Escribir `def agregar(x, lista=[]):` crea una sola lista compartida en memoria que conserva elementos de llamadas anteriores.</p>
+        </div>
+        <div>
+          <pre class="code">def agregar(item, carrito=None):
+    if carrito is None:
+        carrito = []
+    carrito.append(item)
+    return carrito</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-mutable-default-argument/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo corregir runtimeerror: dictionary changed size during iteration borrar o insertar claves en un diccionario mientras lo recorres con `for k in d:` lanza runtimeerror. precios = {k: v for k, v in precios.items() if v &gt; 0}">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo corregir RuntimeError: dictionary changed size during iteration</h2>
+          <p>Borrar o insertar claves en un diccionario mientras lo recorres con `for k in d:` lanza RuntimeError.</p>
+        </div>
+        <div>
+          <pre class="code">precios = {k: v for k, v in precios.items() if v &gt; 0}</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-dict-changed-size/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo depurar nameerror: name &#39;...&#39; is not defined en python nameerror ocurre por un error tipográfico, olvidar importar un módulo o usar una variable creada solo dentro de una rama `if` que no se ejecutó. total_final = precio
+if descuento &gt; 0:
+    total_final = precio * (1 - descuento)
+print(total_final)">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo depurar NameError: name &#39;...&#39; is not defined en Python</h2>
+          <p>NameError ocurre por un error tipográfico, olvidar importar un módulo o usar una variable creada solo dentro de una rama `if` que no se ejecutó.</p>
+        </div>
+        <div>
+          <pre class="code">total_final = precio
+if descuento &gt; 0:
+    total_final = precio * (1 - descuento)
+print(total_final)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-nameerror-variable/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article>
+<article class="card" data-q="python · error cómo resolver indentationerror y mezcla de tabs y espacios en python python define bloques mediante sangría: mezclar tabuladores con espacios o desalinear una línea dentro de `if`/`for` impide ejecutar el archivo. for x in ventas:
+    total += x
+    print(total)">
+        <div>
+          <span class="tag">Python · Error</span>
+          <h2>Cómo resolver IndentationError y mezcla de tabs y espacios en Python</h2>
+          <p>Python define bloques mediante sangría: mezclar tabuladores con espacios o desalinear una línea dentro de `if`/`for` impide ejecutar el archivo.</p>
+        </div>
+        <div>
+          <pre class="code">for x in ventas:
+    total += x
+    print(total)</pre>
+          <div class="card-links" style="margin-top:10px;"><a href="https://normateo.com/recursos/sql/errores-codigo/python-indentationerror-bloques/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=guias-pages">Ver ejemplo interactivo →</a></div>
+        </div>
+      </article></div>
+    <footer>
+      Mantenido automáticamente por <a href="https://normateo.com/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=github-pages-footer">Normateo</a> · Formación práctica verificable en español para Latinoamérica y España.
+    </footer>
+  </div>
+  <script>
+      const q = document.getElementById('q'), cards = [...document.querySelectorAll('.card')];
+      q.addEventListener('input', () => { const t = q.value.trim().toLowerCase(); cards.forEach(el => { el.hidden = Boolean(t && !el.dataset.q.includes(t)); }); });
+    </script>
+</body>
+</html>
