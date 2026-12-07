@@ -1,0 +1,46 @@
+# Guías Open-Source de Excel, SQL y Python en Español (Normateo)
+
+> Referencia técnica gratuita y panhispánica (licencia MIT): 32 fórmulas Excel ES/EN, 28 depuradores de errores Excel y 32 soluciones reales de SQL y Python.
+
+## Enlaces principales
+- Buscador interactivo: https://normateo.github.io/guias-excel-sql-python-es/
+- Repositorio GitHub: https://github.com/Normateo/guias-excel-sql-python-es
+- Simulador Excel en navegador: https://normateo.com/recursos/excel/
+- Laboratorio SQL (SQLite en navegador): https://normateo.com/recursos/sql/
+- Laboratorio Python (CSV/JSON en navegador): https://normateo.com/recursos/python/
+- Servidor MCP público (9 herramientas gratis): https://normateo.com/api/mcp
+- Academia Normateo: https://normateo.com/
+
+## Fórmulas Excel destacadas
+- BUSCARX básico para traer precios desde una lista de productos: ES `=BUSCARX(A2; Lista!$A$2:$A$500; Lista!$C$2:$C$500; "SKU sin alta")` / EN `=XLOOKUP(A2, Lista!$A$2:$A$500, Lista!$C$2:$C$500, "SKU sin alta")` · https://normateo.com/recursos/excel/formulas/buscarx-basico/
+- BUSCARX con dos criterios (Producto + Sucursal o Mes): ES `=BUSCARX(A2&"|"&B2; Datos!$A$2:$A$500&"|"&Datos!$B$2:$B$500; Datos!$C$2:$C$500; 0)` / EN `=XLOOKUP(A2&"|"&B2, Datos!$A$2:$A$500&"|"&Datos!$B$2:$B$500, Datos!$C$2:$C$500, 0)` · https://normateo.com/recursos/excel/formulas/buscarx-dos-criterios/
+- BUSCARX sin errores #N/D y control de códigos sin alta: ES `=SI(BUSCARX(B2; Catalogo!$A$2:$A$200; Catalogo!$B$2:$B$200; "REVISAR")="REVISAR"; "Falta alta"; "OK")` / EN `=IF(XLOOKUP(B2, Catalogo!$A$2:$A$200, Catalogo!$B$2:$B$200, "REVISAR")="REVISAR", "Falta alta", "OK")` · https://normateo.com/recursos/excel/formulas/buscarx-si-no-encuentra/
+- SUMAR.SI.CONJUNTO por rango de fechas (ventas de un mes exacto): ES `=SUMAR.SI.CONJUNTO(Ventas!$D$2:$D$900; Ventas!$A$2:$A$900; ">="&FECHA(2026;11;1); Ventas!$A$2:$A$900; "<"&FECHA(2026;12;1); Ventas!$E$2:$E$900; "pagado")` / EN `=SUMIFS(Ventas!$D$2:$D$900, Ventas!$A$2:$A$900, ">="&DATE(2026,11,1), Ventas!$A$2:$A$900, "<"&DATE(2026,12,1), Ventas!$E$2:$E$900, "pagado")` · https://normateo.com/recursos/excel/formulas/sumar-si-conjunto-fecha/
+- SUMAR.SI.CONJUNTO por sucursal y canal de venta: ES `=SUMAR.SI.CONJUNTO($E$2:$E$500; $B$2:$B$500; $H2; $C$2:$C$500; I$1; $F$2:$F$500; "pagado")` / EN `=SUMIFS($E$2:$E$500, $B$2:$B$500, $H2, $C$2:$C$500, I$1, $F$2:$F$500, "pagado")` · https://normateo.com/recursos/excel/formulas/sumar-si-conjunto-sucursal/
+- Detectar pedidos o facturas duplicadas con CONTAR.SI: ES `=SI(CONTAR.SI($A$2:$A$500; A2)>1; "DUPLICADO"; "Único")` / EN `=IF(COUNTIF($A$2:$A$500, A2)>1, "DUPLICADO", "Único")` · https://normateo.com/recursos/excel/formulas/contar-si-conjunto-duplicados/
+- SI.ERROR para dividir porcentajes sin romper el tablero con #¡DIV/0!: ES `=SI.ERROR(B2/A2; 0)` / EN `=IFERROR(B2/A2, 0)` · https://normateo.com/recursos/excel/formulas/si-error-limpio/
+- INDICE + COINCIDIR para Excel antiguo (alternativa universal a BUSCARX): ES `=INDICE(Catalogo!$C$2:$C$500; COINCIDIR(A2; Catalogo!$A$2:$A$500; 0))` / EN `=INDEX(Catalogo!$C$2:$C$500, MATCH(A2, Catalogo!$A$2:$A$500, 0))` · https://normateo.com/recursos/excel/formulas/indice-coincidir/
+- FILTRAR dinámico para extraer solo clientes con saldo vencido: ES `=FILTRAR(A2:D500; (C2:C500="Pendiente")*(D2:D500<HOY()); "Sin vencidos")` / EN `=FILTER(A2:D500, (C2:C500="Pendiente")*(D2:D500<TODAY()), "Sin vencidos")` · https://normateo.com/recursos/excel/formulas/filtrar-dinamico/
+- UNICOS para obtener la lista limpia de clientes o SKU distintos: ES `=ORDENAR(UNICOS(FILTRAR(B2:B500; B2:B500<>"")))` / EN `=SORT(UNIQUE(FILTER(B2:B500, B2:B500<>"")))` · https://normateo.com/recursos/excel/formulas/unicos-lista-clientes/
+- Conciliar facturas emitidas contra transferencias acreditadas: ES `=B2-SUMAR.SI(Banco!$A$2:$A$500; A2; Banco!$C$2:$C$500)` / EN `=B2-SUMIF(Banco!$A$2:$A$500, A2, Banco!$C$2:$C$500)` · https://normateo.com/recursos/excel/formulas/conciliar-cobranzas-ars/
+- Despejar precio mínimo desde margen neto objetivo sobre venta: ES `=REDONDEAR.MAS((Costo+Envio+CargoFijo)/(1-ComisionPct-ImpuestosPct-MargenObjPct); -2)` / EN `=ROUNDUP((Cost+Shipping+FixedFee)/(1-FeePct-TaxPct-TargetMarginPct), -2)` · https://normateo.com/recursos/excel/formulas/margen-bruto-y-neto/
+- Comisión escalonada de vendedores por tramos de facturación (SI.CONJUNTO): ES `=B2*SI.CONJUNTO(B2>=5000000; 0,06; B2>=2500000; 0,045; VERDADERO; 0,03)` / EN `=B2*IFS(B2>=5000000, 0.06, B2>=2500000, 0.045, TRUE, 0.03)` · https://normateo.com/recursos/excel/formulas/comision-vendedores-tramos/
+- Alerta automática de reposición de stock y unidades a comprar: ES `=SI(C2<=D2; "REPONER "&(E2-C2)&" u."; "OK")` / EN `=IF(C2<=D2, "REPONER "&(E2-C2)&" u.", "OK")` · https://normateo.com/recursos/excel/formulas/stock-minimo-alerta/
+- Aging de cobranzas: clasificar deuda en 0-30, 31-60 y +60 días: ES `=SI(E2="Pagado"; "Al día"; SI.CONJUNTO(HOY()-D2<=0; "Por vencer"; HOY()-D2<=30; "1-30 días"; HOY()-D2<=60; "31-60 días"; VERDADERO; "+60 días"))` / EN `=IF(E2="Pagado", "Al día", IFS(TODAY()-D2<=0, "Por vencer", TODAY()-D2<=30, "1-30 días", TODAY()-D2<=60, "31-60 días", TRUE, "+60 días"))` · https://normateo.com/recursos/excel/formulas/antiguedad-saldos-vencidos/
+
+## Depuración SQL y Python destacada
+- [SQL] Cómo corregir el error de GROUP BY con columnas no agregadas en SQL: https://normateo.com/recursos/sql/errores-codigo/sql-group-by-columna-no-agregada/
+- [SQL] Por qué un JOIN duplica la facturación en SQL y cómo evitarlo: https://normateo.com/recursos/sql/errores-codigo/sql-join-duplica-ventas/
+- [SQL] Por qué WHERE columna = NULL o != 'x' ignora filas en SQL: https://normateo.com/recursos/sql/errores-codigo/sql-null-en-where-no-funciona/
+- [SQL] Cómo evitar Division by zero al calcular tasas y márgenes en SQL: https://normateo.com/recursos/sql/errores-codigo/sql-division-por-cero/
+- [SQL] Cómo resolver «ambiguous column name» en consultas con JOIN: https://normateo.com/recursos/sql/errores-codigo/sql-columna-ambigua-join/
+- [SQL] Cuándo usar WHERE vs HAVING en SQL sin errores de agregación: https://normateo.com/recursos/sql/errores-codigo/sql-having-vs-where/
+- [SQL] Por qué un WHERE sobre la tabla derecha convierte tu LEFT JOIN en INNER JOIN: https://normateo.com/recursos/sql/errores-codigo/sql-left-join-se-vuelve-inner/
+- [SQL] Cómo contar clientes únicos sin inflar cifras con COUNT(*): https://normateo.com/recursos/sql/errores-codigo/sql-count-distinct-mal-calculado/
+- [SQL] Cómo corregir «subquery returns more than 1 row» en SQL: https://normateo.com/recursos/sql/errores-codigo/sql-subconsulta-varias-filas/
+- [SQL] Por qué SUM() devuelve NULL cuando no hay filas y cómo fijar 0: https://normateo.com/recursos/sql/errores-codigo/sql-sum-devuelve-null/
+- [SQL] Cómo auditar filas duplicadas en SQL antes de cerrar un reporte: https://normateo.com/recursos/sql/errores-codigo/sql-duplicados-sin-clave-unica/
+- [SQL] Por qué las fechas DD/MM/YYYY ordenan mal en SQL y cómo usar ISO-8601: https://normateo.com/recursos/sql/errores-codigo/sql-fechas-texto-orden-incorrecto/
+- [SQL] Cómo usar CASE WHEN para segmentar clientes sin huecos ni NULL: https://normateo.com/recursos/sql/errores-codigo/sql-case-when-sin-else/
+- [SQL] Por qué 3 / 4 devuelve 0 en SQLite y PostgreSQL: https://normateo.com/recursos/sql/errores-codigo/sql-division-entera-truncada/
+- [SQL] UNION vs UNION ALL: por qué pierdes filas o lentitud al combinar tablas: https://normateo.com/recursos/sql/errores-codigo/sql-union-vs-union-all/

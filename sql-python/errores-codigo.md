@@ -542,7 +542,7 @@ delimiter = ';' if muestra.count(';') > muestra.count(',') else ','
 reader = csv.DictReader(f, delimiter=delimiter)
 ```
 
-- **Por qué funciona:** Autodetectar el delimitador en los primeros 2 KB permite que tu script procese sin cambios CSV generados en México, España o Argentina.
+- **Por qué funciona:** Autodetectar el delimitador en los primeros 2 KB permite que tu script procese sin cambios CSV generados en México, España o Latinoamérica.
 - **Trampa habitual:** Asegura también `row = {k.strip(): (v or '').strip() for k, v in row.items()}` para limpiar espacios en encabezados.
 - **Ver caso completo:** https://normateo.com/recursos/sql/errores-codigo/python-csv-delimitador-punto-y-coma/?utm_source=github&utm_medium=oss&utm_campaign=guias-es
 
