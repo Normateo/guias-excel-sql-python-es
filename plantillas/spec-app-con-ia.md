@@ -1,27 +1,27 @@
-# Plantilla de Especificación para Crear una App Web con IA (Normateo · 2026)
+# TallerCheck, primera entrega
 
-Completá esta hoja de una página **antes** de escribir el primer prompt en tu asistente de código.
+Caso ficticio de una persona que recibe equipos en un taller y necesita dar seguimiento a cada orden de trabajo.
 
-## 1. Problema y usuario exacto
-- **Quién usa esta herramienta:** (ej.: dueño de taller de reparación de celulares con 2 técnicos)
-- **Qué tarea resuelve en menos de 2 minutos:** (ej.: cargar una orden, calcular presupuesto con repuesto y generar link de seguimiento)
-- **Qué queda explícitamente FUERA de la v1:** (ej.: facturación AFIP, app móvil nativa, login social)
+| Campo | Regla de la práctica |
+| --- | --- |
+| codigo | Único. El servidor lo genera al aceptar el alta. |
+| cliente | Texto de 2 a 80 caracteres después de quitar espacios externos. |
+| equipo | Texto de 2 a 80 caracteres. Muestra el valor como texto. |
+| presupuesto_um | Entero mayor o igual a cero en unidades monetarias de práctica. |
+| estado | ingresado, en_reparacion, listo o entregado. |
 
-## 2. Flujo de pantallas (máximo 3 vistas en v1)
-1. **Vista principal:**
-2. **Acción crítica / formulario:**
-3. **Confirmación / estado verificable:**
+## Tres vistas
 
-## 3. Contrato de datos (campos, tipos y límites)
-| Campo | Tipo | Obligatorio | Regla de validación |
-| --- | --- | --- | --- |
-| `id` | string | Sí | Generado en el servidor |
-| `cliente` | string | Sí | 2 a 80 caracteres, sin HTML crudo |
-| `monto_ars` | integer | Sí | Entero >= 0 en pesos |
-| `estado` | enum | Sí | `pendiente`, `aprobado`, `entregado` |
+1. **Alta**. Registra cliente, equipo y presupuesto. Devuelve el código y la etiqueta Abierta.
+2. **Listado**. Filtra por estado y ordena del registro más reciente al más antiguo.
+3. **Consulta por código**. Devuelve el estado al integrante autorizado del taller.
 
-## 4. Casos de prueba obligatorios antes de publicar
-- [ ] Entrada normal completa devuelve resultado exacto y persiste tras recargar.
-- [ ] Entrada vacía, negativa o con `<script>` es rechazada con mensaje claro.
-- [ ] En celular de 360 px de ancho no hay desborde horizontal ni botones ocultos.
-- [ ] Ninguna clave de API, contraseña ni secreto aparece en el código cliente ni en Git.
+Pagos, aplicaciones móviles nativas e integraciones de mensajería quedan fuera de este ejercicio.
+
+| Entrada | Resultado | Evidencia |
+| --- | --- | --- |
+| Datos válidos y presupuesto de 45.000 | Orden Abierta con un código nuevo | El registro se conserva al recargar |
+| Presupuesto de −50 | Error de presupuesto | La cuenta de órdenes permanece igual |
+| Código de otro taller | Respuesta equivalente a un código inexistente | La cuenta no recibe campos de la orden |
+
+Registra los resultados con datos ficticios antes de pedirle otro cambio al asistente.

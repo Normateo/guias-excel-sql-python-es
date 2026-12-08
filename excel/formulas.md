@@ -53,7 +53,7 @@ Evita facturar o sumar dos veces el mismo comprobante al consolidar exportacione
 
 - **Español:** `=SI(CONTAR.SI($A$2:$A$500; A2)>1; "DUPLICADO"; "Único")`
 - **Inglés:** `=IF(COUNTIF($A$2:$A$500, A2)>1, "DUPLICADO", "Único")`
-- **Error frecuente:** Asegurate de quitar espacios ocultos con ESPACIOS() antes de comparar claves importadas de CSV.
+- **Error frecuente:** Asegúrate de quitar espacios ocultos con ESPACIOS() antes de comparar claves importadas de CSV.
 - **Caso completo:** https://normateo.com/recursos/excel/formulas/contar-si-conjunto-duplicados/?utm_source=github&utm_medium=oss&utm_campaign=guias-es
 
 ## SI.ERROR para dividir porcentajes sin romper el tablero con #¡DIV/0!
@@ -134,7 +134,7 @@ Prioriza la gestión semanal de cobranzas concentrándote en facturas vencidas m
 
 - **Español:** `=SI(E2="Pagado"; "Al día"; SI.CONJUNTO(HOY()-D2<=0; "Por vencer"; HOY()-D2<=30; "1-30 días"; HOY()-D2<=60; "31-60 días"; VERDADERO; "+60 días"))`
 - **Inglés:** `=IF(E2="Pagado", "Al día", IFS(TODAY()-D2<=0, "Por vencer", TODAY()-D2<=30, "1-30 días", TODAY()-D2<=60, "31-60 días", TRUE, "+60 días"))`
-- **Error frecuente:** Asegurate de excluir primero las facturas ya pagadas para no mezclar fechas antiguas cobradas.
+- **Error frecuente:** Asegúrate de excluir primero las facturas ya pagadas para no mezclar fechas antiguas cobradas.
 - **Caso completo:** https://normateo.com/recursos/excel/formulas/antiguedad-saldos-vencidos/?utm_source=github&utm_medium=oss&utm_campaign=guias-es
 
 ## Variación porcentual mes contra mes (ventas reales vs inflación)
