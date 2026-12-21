@@ -1,8 +1,5 @@
 # Guías Open-Source de Excel, SQL y Python en Español
 
-> **Kit descargable listo para usar (US$ 9 pago único):** [8 planillas de Administración en Excel y Google Sheets](https://normateo.com/cursos/kit-excel-administracion/?utm_source=github&utm_medium=oss&utm_campaign=guias-excel-readme) (conciliación bancaria con muestra abierta, caja chica, cobranzas, pagos, comisiones, IVA de 18 países, flujo de caja 13 semanas y presupuesto + 2 cursos de regalo). También en [Hotmart](https://pay.hotmart.com/S109056798A?checkoutMode=10) y [Gumroad](https://normateo.gumroad.com/l/kit-excel-administracion).
-
-
 Referencia técnica gratuita y panhispánica mantenida por [Normateo](https://normateo.com/?utm_source=github&utm_medium=oss&utm_campaign=guias-es) con fórmulas bilingües (ES/EN), depuración de errores reales de oficina y plantillas descargables.
 
 - **Buscador interactivo en vivo:** https://normateo.github.io/guias-excel-sql-python-es/
